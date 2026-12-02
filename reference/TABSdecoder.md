@@ -7,7 +7,7 @@ whitespace.
 ## Usage
 
 ``` r
-TABSdecoder(codes, codebook_df = codebook)
+TABSdecoder(codes, codebook_df = TABS::codebook)
 ```
 
 ## Arguments

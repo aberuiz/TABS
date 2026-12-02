@@ -1,5 +1,22 @@
 # Changelog
 
+## TABS 0.1.6
+
+- [`GetProjects()`](https://aberuiz.github.io/TABS/reference/GetProjects.md)
+  now works when called as
+  [`TABS::GetProjects()`](https://aberuiz.github.io/TABS/reference/GetProjects.md)
+  without [`library(TABS)`](https://aberuiz.github.io/TABS/).
+  Previously, filtering by `county` or `city`, or decoding any returned
+  projects, failed with “object ‘codebook’ not found” because the
+  package’s internal code only found the lazy-loaded `codebook` once the
+  package was attached. Internal code now refers to
+  [`TABS::codebook`](https://aberuiz.github.io/TABS/reference/codebook.md),
+  which remains available to users as before.
+- Added a regression test that calls
+  [`TABS::GetProjects()`](https://aberuiz.github.io/TABS/reference/GetProjects.md)
+  from a fresh R session in which the package is not attached (`callr`
+  is a new suggested dependency).
+
 ## TABS 0.1.5
 
 - [`GetProjects()`](https://aberuiz.github.io/TABS/reference/GetProjects.md)
