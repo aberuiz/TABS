@@ -4,7 +4,7 @@
 \alias{TABSdecoder}
 \title{Recode values to and from TDLR}
 \usage{
-TABSdecoder(codes, codebook_df = codebook)
+TABSdecoder(codes, codebook_df = TABS::codebook)
 }
 \arguments{
 \item{codes}{variable sent to codebook for deciphering}

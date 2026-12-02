@@ -73,6 +73,9 @@ GetProjects <- function(county = NULL, city = NULL, reg_begin = "", reg_end = ""
   # city and a county (e.g. "Austin") resolves to the intended one, and (b) names
   # never resolve to the 3000-series statuses or 9000-series work types, which are
   # not valid location filters. 9999 is included in both so `"Unknown"` still works.
+  # Lazy data is not on the namespace's search path, so refer to it with `::`
+  # rather than relying on the package being attached.
+  codebook <- TABS::codebook
   if (!is.null(county)){
     countycodes <- subset(codebook, (codebook$code > 1999 & codebook$code < 3000) | codebook$code == 9999)
     county <- TABSdecoder(county, codebook_df = countycodes)
